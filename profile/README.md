@@ -2,29 +2,26 @@
 
 **Intelligence, built lean.**
 
-Soridia is a small, independent AI lab. Our goal is frontier-level AI without frontier-level compute.
+Soridia is an independent research and engineering lab building frontier intelligence and lean systems infrastructure, without frontier-level compute or bloated toolchains.
 
-## Eluce 1
+## Open Source: Luce
 
-Our first model: a 184.6M-parameter language model, built from scratch.
+**[Luce](https://github.com/SoridiaAI/luce)** (*Code, built lean.*) is a zero-LLVM, self-hosted native x86-64 systems language and compiler licensed under MIT.
 
-- Our own 32k tokenizer
-- 3.68B tokens of human-written text
-- One H100 GPU, about 3.4 hours, roughly $16 of compute
+- **Zero LLVM, native x86-64**: compiles directly to native ELF binaries with a static runtime (`libluce_rt.a`), `DT_TEXTREL = 0`, and no Clang required on Linux x86-64.
+- **Memory safety without a GC**: compile-time ownership checking and a complete CLI (`luce new`, `check`, `test`, `lint`, `build`, `run`, `audit`).
+- **Reproducible self-hosting**: cold and warm compiler rebuilds match byte-for-byte (SHA-256).
+- **Luce Audit**: built-in source and binary inspector for dead code, unused private items, exact ELF section sizes, dynamic dependencies, and strict `--strict-zero-llvm` verification.
+- **Planned ecosystem**: **Reluce** (verified code migration), **Coluce** (package manager), and **Facette** (interactive binary explorer).
 
-Zero-shot, against GPT-2 small (124M):
+[Repository](https://github.com/SoridiaAI/luce) · [Latest release (v0.1.1)](https://github.com/SoridiaAI/luce/releases/tag/v0.1.1) · [Docs & benchmarks](https://soridia.com/luce/)
 
-| Benchmark | Eluce 1 | GPT-2 small |
-|---|---|---|
-| HellaSwag | 32.2 | 31.1 |
-| ARC-Easy | 52.1 | 43.8 |
-| ARC-Challenge | 25.3 | 22.7 |
-| PIQA | 62.8 | 62.9 |
-| WinoGrande | 51.1 | 51.6 |
-| LAMBADA | 28.0 | 32.6 |
+## AI Research: Eluce
+
+**Eluce** is our frontier intelligence line, built lean at Soridia without millions of dollars of compute.
 
 We never train on the benchmarks we report, and we share the results we lose.
 
-## Follow along
+## Links
 
-[Launch thread](https://x.com/SoridiaAI/status/2129906970010239002) · [@SoridiaAI on X](https://x.com/SoridiaAI)
+[soridia.com](https://soridia.com/) · [soridia.com/luce/](https://soridia.com/luce/) · [@SoridiaAI on X](https://x.com/SoridiaAI) · [@Luce_Lang on X](https://x.com/Luce_Lang)
